@@ -1,0 +1,62 @@
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import pyodbc
+import urllib.parse
+
+print("NEW SERVER FILE LOADED")
+
+# SQL CONNECTION
+conn = pyodbc.connect(
+    "Driver={ODBC Driver 17 for SQL Server};"
+    "Server=DESKTOP-VFBMD49\SQLEXPRESS;"
+    "Database=StudentDB;"
+    "Trusted_Connection=yes;"
+)
+cursor = conn.cursor()
+
+
+class MyServer(BaseHTTPRequestHandler):
+
+    # ✅ FIX FOR 501 ERROR
+    def do_GET(self):
+        print("GET METHOD CALLED")
+
+        self.send_response(200)
+        self.send_header("Content-type", "text/html")
+        self.end_headers()
+
+        # open index.html file
+        with open("index.html", "r", encoding="utf-8") as file:
+            self.wfile.write(file.read().encode())
+
+    def do_POST(self):
+        content_length = int(self.headers['Content-Length'])
+        post_data = self.rfile.read(content_length)
+
+        data = urllib.parse.parse_qs(post_data.decode())
+
+        reg = data.get("reg_number", [""])[0]
+        name = data.get("student_name", [""])[0]
+        email = data.get("email", [""])[0]
+        age = data.get("age", [""])[0]
+        gender = data.get("gender", [""])[0]
+        course = data.get("course", [""])[0]
+
+        cursor.execute("""
+            INSERT INTO Students
+            (reg_number, student_name, email, age, gender, course)
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (reg, name, email, age, gender, course))
+
+        conn.commit()
+
+        self.send_response(200)
+        self.send_header("Content-type", "text/html")
+        self.end_headers()
+
+        self.wfile.write("Student Registered Successfully!".encode())
+
+
+if __name__ == "__main__":
+    server = HTTPServer(("", 8000), MyServer)
+    print("Server running at http://localhost:8000")
+    server.serve_forever()
