@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f2f5;
+        }
+
+        .container {
+            width: 420px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+        }
+
+        .gender {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .gender input {
+            width: auto;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Registration</h2>
+
+    <form id="myForm">
+
+        <!-- Register Number -->
+        <label>Register Number:</label>
+        <input type="text" id="regno" placeholder="Enter 9-digit Register Number" maxlength="9">
+        <div id="regError" class="error"></div>
+
+        <!-- Name -->
+        <label>Student Name:</label>
+        <input type="text" id="name" placeholder="Enter Student Name">
+        <div id="nameError" class="error"></div>
+
+        <!-- Email -->
+        <label>Email:</label>
+        <input type="text" id="email" placeholder="Enter Email">
+        <div id="emailError" class="error"></div>
+
+        <!-- Age -->
+        <label>Age:</label>
+        <input type="number" id="age" placeholder="Enter Age">
+        <div id="ageError" class="error"></div>
+
+        <!-- Course -->
+        <label>Course:</label>
+        <select id="course">
+            <option value="">-- Select Course --</option>
+            <option>BCA</option>
+            <option>BSc Computer Science</option>
+            <option>BCom</option>
+            <option>MCA</option>
+            <option>MBA</option>
+        </select>
+        <div id="courseError" class="error"></div>
+
+        <!-- Gender -->
+        <label>Gender:</label>
+        <div class="gender">
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+        </div>
+        <div id="genderError" class="error"></div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+
+// Register Number Validation (Only 9 Digits)
+document.getElementById("regno").addEventListener("blur", function () {
+    let reg = this.value.trim();
+    let pattern = /^[0-9]{9}$/;
+
+    if (!pattern.test(reg)) {
+        document.getElementById("regError").innerText = "Register number must be exactly 9 digits";
+        this.focus();
+    } else {
+        document.getElementById("regError").innerText = "";
+    }
+});
+
+// Prevent typing letters in Reg No
+document.getElementById("regno").addEventListener("input", function () {
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+
+// Name Validation
+document.getElementById("name").addEventListener("blur", function () {
+    let name = this.value.trim();
+    if (name.length < 3) {
+        document.getElementById("nameError").innerText = "Name must be at least 3 characters";
+        this.focus();
+    } else {
+        document.getElementById("nameError").innerText = "";
+    }
+});
+
+// Email Validation
+document.getElementById("email").addEventListener("blur", function () {
+    let email = this.value.trim();
+    let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (!pattern.test(email)) {
+        document.getElementById("emailError").innerText = "Enter valid email";
+        this.focus();
+    } else {
+        document.getElementById("emailError").innerText = "";
+    }
+});
+
+// Age Validation
+document.getElementById("age").addEventListener("blur", function () {
+    let age = this.value;
+    if (age < 17 || age > 30) {
+        document.getElementById("ageError").innerText = "Age must be between 17 and 30";
+        this.focus();
+    } else {
+        document.getElementById("ageError").innerText = "";
+    }
+});
+
+// Form Submit
+document.getElementById("myForm").addEventListener("submit", function (event) {
+
+    let reg = document.getElementById("regno").value.trim();
+    let pattern = /^[0-9]{9}$/;
+
+    if (!pattern.test(reg)) {
+        document.getElementById("regError").innerText = "Register number must be exactly 9 digits";
+        document.getElementById("regno").focus();
+        event.preventDefault();
+        return;
+    }
+
+    alert("Registration Successful!");
+});
+
+</script>
+
+</body>
+</html>
